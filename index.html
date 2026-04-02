@@ -1,0 +1,2102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Location de Voitures Agadir & Marrakech</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css">
+  
+  <script src="script.js"></script>
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-soft: #0b1020;
+      --card: #111827;
+      --accent: #2563eb;
+      --accent-soft: #1d4ed8;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: #1f2933;
+      --danger: #dc2626;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.7);
+      --transition: 0.25s ease;
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: radial-gradient(circle at top, #111827 0, #020617 50%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #020617 0, #020617 45%, #020617 100%);
+      color: var(--text);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 20px 60px;
+    }
+
+    /* HEADER --------------------------------------------------------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: linear-gradient(
+        180deg,
+        rgba(2, 6, 23, 0.98),
+        rgba(2, 6, 23, 0.92)
+      );
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(31, 41, 55, 0.6);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 14px;
+    }
+
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #60a5fa, #1d4ed8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.3),
+        0 16px 40px rgba(15, 23, 42, 0.9);
+      font-size: 18px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: color var(--transition), background var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+      background: rgba(31, 41, 55, 0.7);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: transparent;
+      color: var(--text);
+      transition: background var(--transition), transform var(--transition),
+        box-shadow var(--transition), border-color var(--transition),
+        color var(--transition);
+    }
+
+    .btn-outline {
+      border-color: rgba(31, 41, 55, 0.9);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--muted);
+    }
+
+    .btn-outline:hover {
+      color: var(--text);
+      border-color: rgba(55, 65, 81, 0.9);
+      background: rgba(17, 24, 39, 0.96);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      box-shadow: 0 14px 35px rgba(37, 99, 235, 0.8);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) translateZ(0);
+      box-shadow: 0 18px 40px rgba(37, 99, 235, 0.9);
+    }
+
+    .phone-pill {
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(75, 85, 99, 0.8);
+      background: radial-gradient(circle at 0 0, rgba(37, 99, 235, 0.4), transparent),
+        rgba(15, 23, 42, 0.95);
+      color: var(--muted);
+    }
+
+    .phone-pill span {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* HERO ----------------------------------------------------------- */
+    .hero {
+      max-width: 1200px;
+      margin: 24px auto 32px;
+      padding: 30px 24px 26px;
+      border-radius: 28px;
+      background: radial-gradient(circle at top left, #1f2937 0, #020617 50%);
+      border: 1px solid rgba(31, 41, 55, 0.8);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.3fr);
+      gap: 26px;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 4px 10px;
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    .eyebrow span {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.35);
+    }
+
+    .hero-title {
+      font-size: clamp(26px, 3vw, 32px);
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .hero-title span {
+      display: block;
+      background: linear-gradient(120deg, #eff6ff, #60a5fa, #a855f7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 460px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-rows {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .pill {
+      border-radius: 999px;
+      padding: 6px 12px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.98);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill strong {
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .hero-right {
+      position: relative;
+      padding: 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-glow {
+      position: absolute;
+      inset: 10% 5%;
+      background: radial-gradient(circle at top, rgba(59, 130, 246, 0.7), transparent 55%);
+      filter: blur(28px);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .hero-car-card {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 22px;
+      background: radial-gradient(circle at top, #020617 0, #020617 60%);
+      border: 1px solid rgba(30, 64, 175, 0.8);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 1);
+      overflow: hidden;
+      padding: 18px 18px 16px;
+    }
+
+    .hero-car-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hero-car-header strong {
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-car {
+      margin: 8px 0 16px;
+      height: 150px;
+      background: radial-gradient(circle at 50% 0, rgba(15, 23, 42, 0) 0, #020617 55%),
+        linear-gradient(120deg, #0f172a, #020617);
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-car:before,
+    .hero-car:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-repeat: no-repeat;
+    }
+
+    .hero-car:before {
+      background-image: radial-gradient(circle at 30% 40%, #60a5fa 0, transparent 55%);
+      opacity: 0.7;
+    }
+
+    .hero-car:after {
+      background-image: radial-gradient(circle at 70% 30%, #a855f7 0, transparent 55%);
+      opacity: 0.6;
+    }
+
+    .hero-car-illustration {
+      position: absolute;
+      inset: 12% 8% 0;
+      background: radial-gradient(
+            circle at 50% 95%,
+            rgba(15, 23, 42, 0.9) 0,
+            transparent 55%
+          ),
+        linear-gradient(180deg, transparent 0, rgba(0, 0, 0, 0.9) 100%);
+      mask-image: linear-gradient(180deg, #000 0, #000 85%, transparent 100%);
+    }
+
+    .hero-car-body {
+      position: absolute;
+      inset: auto 10px 12%;
+      height: 80%;
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.9);
+    }
+
+    .hero-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hero-footer strong {
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    .hero-footer small {
+      font-size: 11px;
+    }
+
+    .hero-badge {
+      border-radius: 999px;
+      padding: 5px 10px;
+      border: 1px solid rgba(55, 65, 81, 0.85);
+      background: rgba(15, 23, 42, 0.96);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-badge span {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    /* SEARCH --------------------------------------------------------- */
+    .search-card {
+      margin: 6px auto 28px;
+      max-width: 1200px;
+      border-radius: 22px;
+      background: rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.75);
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .search-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--muted);
+      min-width: 180px;
+      flex: 1;
+    }
+
+    .search-label {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .search-input,
+    .search-select {
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.96);
+      color: var(--text);
+      padding: 9px 14px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: #6b7280;
+    }
+
+    .search-select {
+      appearance: none;
+      background-image: linear-gradient(135deg, transparent 0, transparent 70%),
+        radial-gradient(circle at 95% 50%, #9ca3af 0, #9ca3af 2px, transparent 2px);
+      background-repeat: no-repeat;
+      background-position: right 14px center, right 9px center;
+      background-size: 10px 8px, 6px 6px;
+    }
+
+    .search-btn {
+      flex: 0 0 auto;
+      min-width: 140px;
+    }
+
+    /* LANGUAGE SWITCH ------------------------------------------------ */
+    .lang-switcher {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    .lang-label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .lang-btn {
+      border-radius: 999px;
+      padding: 4px 9px;
+      border: 1px solid transparent;
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 11px;
+      transition: background var(--transition), color var(--transition),
+        border-color var(--transition), transform var(--transition);
+    }
+
+    .lang-btn.active {
+      color: var(--text);
+      border-color: rgba(37, 99, 235, 0.9);
+      background: rgba(15, 23, 42, 0.98);
+      transform: translateY(-1px);
+    }
+
+    .lang-btn:hover {
+      color: var(--text);
+      border-color: rgba(75, 85, 99, 0.9);
+    }
+
+    /* STEPS ---------------------------------------------------------- */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto 36px;
+      padding: 0 20px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 360px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .step-card {
+      border-radius: 18px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      background: linear-gradient(145deg, #020617, #020617);
+      padding: 16px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.75);
+    }
+
+    .step-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #60a5fa, #1d4ed8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .step-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .step-text {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* CAR GRID ------------------------------------------------------- */
+    .cars-section {
+      max-width: 1200px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+    }
+
+    .cars-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+
+    .cars-title {
+      font-size: 18px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .cars-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .cars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .car-card {
+      border-radius: 18px;
+      background: linear-gradient(155deg, #020617, #020617);
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      padding: 12px 12px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8);
+    }
+
+    .car-card:hover {
+      border-color: rgba(37, 99, 235, 0.8);
+      transform: translateY(-3px);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 1);
+      transition: all var(--transition);
+    }
+
+    .car-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      color: var(--muted);
+    }
+
+    .car-favorite {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition),
+        border-color var(--transition), transform var(--transition);
+    }
+
+    .car-favorite.active {
+      color: #f97316;
+      border-color: rgba(249, 115, 22, 0.85);
+      transform: translateY(-1px);
+    }
+
+    .car-image {
+      height: 110px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 50% 0, #111827 0, #020617 60%);
+      margin-bottom: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .car-image::before {
+      content: "";
+      position: absolute;
+      inset: 20% 15% 0;
+      border-radius: 999px;
+      border: 1px solid rgba(107, 114, 128, 0.5);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+      opacity: 0.9;
+    }
+
+    .car-image::after {
+      content: "";
+      position: absolute;
+      inset: 30% 20% 10%;
+      border-radius: 15px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: radial-gradient(circle at 50% 0, #4b5563 0, #020617 50%);
+      opacity: 0.9;
+    }
+
+    .car-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .car-name {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .car-transmission {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .car-price {
+      text-align: right;
+      font-size: 12px;
+    }
+
+    .car-price strong {
+      font-size: 15px;
+    }
+
+    .car-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .car-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.96);
+      font-size: 10px;
+    }
+
+    .badge.free {
+      border-color: rgba(34, 197, 94, 0.8);
+      color: #bbf7d0;
+    }
+
+    .badge.airport {
+      border-color: rgba(56, 189, 248, 0.8);
+      color: #bae6fd;
+    }
+
+    .car-card-footer {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.98);
+      color: var(--muted);
+      width: 100%;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background var(--transition), color var(--transition),
+        border-color var(--transition), transform var(--transition),
+        box-shadow var(--transition);
+    }
+
+    .btn-sm.primary {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      border-color: transparent;
+      color: var(--text);
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.9);
+    }
+
+    .btn-sm:hover {
+      color: var(--text);
+      border-color: rgba(75, 85, 99, 0.9);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+    }
+
+    .btn-sm.primary:hover {
+      box-shadow: 0 14px 35px rgba(37, 99, 235, 0.9);
+    }
+
+    /* CONTACT -------------------------------------------------------- */
+    .contact-section {
+      max-width: 1200px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .contact-card {
+      border-radius: 18px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      background: radial-gradient(circle at top, #020617 0, #020617 55%);
+      padding: 16px 16px 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+    }
+
+    .contact-title {
+      font-size: 16px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .contact-item {
+      border-radius: 14px;
+      padding: 10px 11px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      background: rgba(15, 23, 42, 0.98);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .contact-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    .contact-main {
+      font-weight: 600;
+    }
+
+    .contact-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .contact-phone {
+      font-size: 18px;
+      margin-top: 6px;
+    }
+
+    .contact-cta {
+      margin-top: 10px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .contact-note {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .testimonials-card {
+      border-radius: 18px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      background: linear-gradient(145deg, #020617, #020617);
+      padding: 14px 14px 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stars {
+      color: #facc15;
+      font-size: 13px;
+    }
+
+    .footer {
+      border-top: 1px solid rgba(31, 41, 55, 0.9);
+      padding: 16px 20px 22px;
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(2, 6, 23, 0.98);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: inherit;
+    }
+
+    /* MODAL ---------------------------------------------------------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+    }
+
+    .modal {
+      max-width: 420px;
+      width: 90%;
+      border-radius: 18px;
+      background: #020617;
+      border: 1px solid rgba(55, 65, 81, 0.95);
+      padding: 16px 16px 14px;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.95);
+      font-size: 13px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      border-radius: 999px;
+      width: 26px;
+      height: 26px;
+      border: 1px solid rgba(55, 65, 81, 0.95);
+      background: rgba(15, 23, 42, 0.98);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--muted);
+      transition: background var(--transition), color var(--transition),
+        transform var(--transition), border-color var(--transition);
+    }
+
+    .modal-close:hover {
+      color: var(--text);
+      border-color: rgba(75, 85, 99, 0.9);
+      transform: translateY(-1px);
+    }
+
+    .modal-body {
+      margin-bottom: 10px;
+    }
+
+    .modal-list {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 6px;
+    }
+
+    .modal-list li {
+      margin-bottom: 4px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-whatsapp {
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      border: 1px solid #22c55e;
+      color: #bbf7d0;
+      background: rgba(15, 23, 42, 0.98);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-whatsapp span {
+      font-size: 14px;
+    }
+
+    .danger {
+      color: var(--danger);
+      font-weight: 500;
+    }
+
+    /* RESPONSIVE ----------------------------------------------------- */
+    @media (max-width: 980px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .cars-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .contact-section {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 780px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding: 20px 16px 18px;
+      }
+
+      .search-card {
+        padding: 12px 12px 14px;
+      }
+
+      .steps-grid {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+      }
+
+      .cars-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .cars-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .search-card {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .search-group {
+        min-width: 100%;
+      }
+
+      .search-btn {
+        width: 100%;
+      }
+
+      .hero-rows {
+        flex-direction: column;
+      }
+
+      .footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page" id="app">
+    <header>
+      <nav class="nav">
+        <div class="logo">
+          <div class="logo-icon">R</div>
+          <div>
+            <div>Royal Drive</div>
+            <small style="font-size: 11px; color: #9ca3af"
+              data-i18n="nav.sousTitle">Location de voitures premium</small>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="#cars" class="active" data-i18n="nav.cars">Nos véhicules</a>
+          <a href="#how" data-i18n="nav.how">Comment ça marche</a>
+          <a href="#contact" data-i18n="nav.contact">Contact</a>
+        </div>
+        <div class="nav-actions">
+          <div class="phone-pill">
+            <span>+212 648129165</span>
+          </div>
+          <button class="btn btn-outline" type="button" data-i18n="nav.login">
+            Espace client
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-left">
+          <div class="eyebrow">
+            <span></span>
+            <span data-i18n="hero.eyebrow">24/7 Service & livraison gratuite</span>
+          </div>
+          <h1 class="hero-title">
+            <span data-i18n="hero.titleLine1">Nous louons les</span>
+            <span data-i18n="hero.titleLine2">meilleures automobiles</span>
+          </h1>
+          <p class="hero-sub" data-i18n="hero.sub">
+            Réservez votre voiture à Agadir, Marrakech ou Essaouira avec
+            livraison gratuite aux aéroports et dans la ville. Tarifs clairs,
+            service sérieux et voitures impeccables.
+          </p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" type="button" data-i18n="hero.ctaRent">
+              Réserver maintenant
+            </button>
+            <button class="btn btn-outline" type="button" data-i18n="hero.ctaDiscover">
+              Voir toute la flotte
+            </button>
+          </div>
+          <div class="hero-rows">
+            <div class="pill">
+              <div class="dot"></div>
+              <div>
+                <strong data-i18n="hero.freeDeliveryTitle">Livraison gratuite</strong>
+                <div style="font-size: 11px" data-i18n="hero.freeDeliverySub">
+                  Aéroport Agadir · Aéroport Marrakech · Aéroport Essaouira
+                </div>
+              </div>
+            </div>
+            <div class="pill">
+              <div class="dot"></div>
+              <div>
+                <strong data-i18n="hero.supportTitle">Support 24/7</strong>
+                <div style="font-size: 11px" data-i18n="hero.supportSub">
+                  WhatsApp & appel direct +212 648129165
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-glow"></div>
+          <div class="hero-car-card">
+            <div class="hero-car-header">
+              <div>
+                <strong data-i18n="hero.featured">Voiture du jour</strong>
+                <div style="font-size: 11px; color: #9ca3af" data-i18n="hero.featuredSub">
+                  Hyundai Tucson automatique
+                </div>
+              </div>
+              <div style="text-align: right; font-size: 11px; color: #9ca3af">
+                <div>⭐ 4.9</div>
+                <div data-i18n="hero.reviews">+200 avis clients</div>
+              </div>
+            </div>
+            <div class="hero-car">
+              <div class="hero-car-illustration">
+                <div class="hero-car-body"></div>
+              </div>
+            </div>
+            <div class="hero-footer">
+              <div>
+                <div style="font-size: 11px; color: #9ca3af" data-i18n="hero.priceFrom">
+                  À partir de
+                </div>
+                <strong>50€ / jour</strong>
+              </div>
+              <div class="hero-badge">
+                <span></span>
+                <div style="font-size: 11px" data-i18n="hero.airports">
+                  Livrée à Agadir, Marrakech, Essaouira
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEARCH -->
+      <section class="search-card">
+        <div class="search-group">
+          <div class="search-label" data-i18n="search.pickupLabel">
+            Lieu de prise en charge
+          </div>
+          <select class="search-select" id="pickup">
+            <option value="" data-i18n="search.pickupPlaceholder">
+              Choisissez un lieu
+            </option>
+            <option value="agadir" data-i18n="search.pickupAgadir">
+              Aéroport Agadir Al Massira
+            </option>
+            <option value="marrakech" data-i18n="search.pickupMarrakech">
+              Aéroport Marrakech Menara
+            </option>
+            <option value="essaouira" data-i18n="search.pickupEssaouira">
+              Aéroport Essaouira Mogador
+            </option>
+            <option value="city" data-i18n="search.pickupCity">
+              Livraison en ville (Agadir et alentours)
+            </option>
+          </select>
+          <div class="lang-switcher">
+            <span class="lang-label" data-i18n="lang.label">Langues</span>
+            <button class="lang-btn active" data-lang="fr">FR</button>
+            <button class="lang-btn" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="es">ES</button>
+            <button class="lang-btn" data-lang="de">DE</button>
+            <button class="lang-btn" data-lang="ar">AR</button>
+          </div>
+        </div>
+        <div class="search-group">
+          <div class="search-label" data-i18n="search.startDateLabel">Début</div>
+          <input
+            type="date"
+            class="search-input"
+            id="startDate"
+            data-i18n-placeholder="search.startDatePlaceholder"
+          />
+        </div>
+        <div class="search-group">
+          <div class="search-label" data-i18n="search.endDateLabel">Fin</div>
+          <input
+            type="date"
+            class="search-input"
+            id="endDate"
+            data-i18n-placeholder="search.endDatePlaceholder"
+          />
+        </div>
+        <div class="search-btn">
+          <button class="btn btn-primary" id="searchBtn" type="button" data-i18n="search.searchBtn">
+            Rechercher un véhicule
+          </button>
+        </div>
+      </section>
+
+      <!-- STEPS -->
+      <section class="section" id="how">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="steps.title">Comment ça marche</h2>
+            <p class="section-sub" data-i18n="steps.sub">
+              Réservez en quelques clics et profitez de la livraison gratuite à
+              l’aéroport ou à votre hôtel dans la région d’Agadir et Marrakech.
+            </p>
+          </div>
+          <div style="font-size: 12px; color: #9ca3af" data-i18n="steps.badge">
+            Contrat clair · Kilométrage selon offre · Assurance incluse
+          </div>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-icon">📍</div>
+            <h3 class="step-title" data-i18n="steps.step1Title">
+              Choisissez votre lieu
+            </h3>
+            <p class="step-text" data-i18n="steps.step1Text">
+              Sélectionnez l’aéroport d’Agadir, Marrakech, Essaouira ou une
+              adresse dans la ville. Livraison totalement gratuite.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-icon">📅</div>
+            <h3 class="step-title" data-i18n="steps.step2Title">
+              Fixez vos dates
+            </h3>
+            <p class="step-text" data-i18n="steps.step2Text">
+              Indiquez vos dates d’arrivée et de retour. Nous confirmons la
+              disponibilité de la voiture en quelques minutes.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-icon">🚗</div>
+            <h3 class="step-title" data-i18n="steps.step3Title">
+              Recevez votre voiture
+            </h3>
+            <p class="step-text" data-i18n="steps.step3Text">
+              Nous vous livrons la voiture à l’heure convenue et restons
+              joignables 24/7 sur WhatsApp pour toute assistance.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CARS -->
+      <section class="cars-section" id="cars">
+        <div class="cars-header">
+          <div>
+            <h2 class="cars-title" data-i18n="cars.title">Notre flotte</h2>
+            <p class="cars-sub" data-i18n="cars.sub">
+              Tous nos véhicules sont soigneusement entretenus, climatisés et
+              adaptés aux routes marocaines. Livraison gratuite pour chaque
+              réservation.
+            </p>
+          </div>
+          <div style="font-size: 12px; color: #9ca3af" data-i18n="cars.hint">
+            Cliquez sur « Réserver » pour envoyer une demande par WhatsApp.
+          </div>
+        </div>
+
+        <div class="cars-grid" id="carsGrid">
+          <!-- Cars injected by JS -->
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="contact-section" id="contact">
+        <div class="contact-card">
+          <h2 class="contact-title" data-i18n="contact.title">Contact direct</h2>
+          <div class="contact-grid">
+            <div class="contact-item">
+              <div class="contact-label" data-i18n="contact.phoneLabel">
+                Téléphone & WhatsApp
+              </div>
+              <div class="contact-main">
+                <a href="tel:+212648129165">+212 648129165</a>
+              </div>
+              <div class="contact-sub" data-i18n="contact.phoneSub">
+                Appelez ou envoyez un message WhatsApp pour réserver.
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-label" data-i18n="contact.airportsLabel">
+                Aéroports desservis
+              </div>
+              <div class="contact-main" data-i18n="contact.airportsMain">
+                Agadir · Marrakech · Essaouira
+              </div>
+              <div class="contact-sub" data-i18n="contact.airportsSub">
+                Livraison gratuite sur simple demande, sans frais cachés.
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-label" data-i18n="contact.hoursLabel">
+                Horaires
+              </div>
+              <div class="contact-main" data-i18n="contact.hoursMain">
+                7 jours sur 7
+              </div>
+              <div class="contact-sub" data-i18n="contact.hoursSub">
+                Nous adaptons la livraison à vos horaires de vol.
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-label" data-i18n="contact.locationLabel">
+                Basé à
+              </div>
+              <div class="contact-main" data-i18n="contact.locationMain">
+                Agadir, Maroc
+              </div>
+              <div class="contact-sub" data-i18n="contact.locationSub">
+                Service possible sur tout le sud marocain selon la demande.
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-phone">
+            <span style="font-weight: 600">WhatsApp:</span>
+            <a
+              href="https://wa.me/212648129165"
+              target="_blank"
+              rel="noopener"
+              style="color: #22c55e"
+              >+212 648129165</a
+            >
+          </div>
+
+          <div class="contact-cta">
+            <a
+              class="btn btn-primary"
+              href="https://wa.me/212648129165?text=Bonjour%2C%20je%20souhaite%20réserver%20une%20voiture."
+              target="_blank"
+              rel="noopener"
+              data-i18n="contact.btnWhatsApp"
+              >Réserver par WhatsApp</a
+            >
+            <button class="btn btn-outline" type="button" data-i18n="contact.btnCall">
+              Demander un rappel
+            </button>
+          </div>
+          <p class="contact-note" data-i18n="contact.note">
+            Aucune carte de crédit obligatoire pour envoyer une demande de
+            réservation. Réponse rapide avec confirmation de votre voiture.
+          </p>
+        </div>
+
+        <div class="testimonials-card">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p data-i18n="testimonials.text">
+              « Service professionnel, voiture très propre et livraison à
+              l’aéroport d’Agadir exactement à l’heure. Je recommande
+              vivement. »
+            </p>
+          </div>
+          <div style="font-size: 12px; color: #9ca3af">
+            <span data-i18n="testimonials.name">Clients satisfaits</span> ·
+            <span data-i18n="testimonials.count">Plus de 200 locations par an</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        © <span id="year"></span> Royal Drive. <span data-i18n="footer.rights">
+          Tous droits réservés.</span
+        >
+      </div>
+      <div class="footer-links">
+        <span data-i18n="footer.terms">Conditions générales</span>
+        <span>·</span>
+        <span data-i18n="footer.privacy">Politique de confidentialité</span>
+        <span>·</span>
+        <span data-i18n="footer.cookies">Cookies</span>
+      </div>
+    </footer>
+
+    <!-- BOOKING MODAL -->
+    <div class="modal-backdrop" id="modalBackdrop">
+      <div class="modal" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <div class="modal-title" id="modalTitle">Réserver cette voiture</div>
+          <button class="modal-close" id="modalClose" aria-label="Fermer">
+            ✕
+          </button>
+        </div>
+        <div class="modal-body">
+          <p id="modalText">
+            Envoyez un message WhatsApp avec le nom de la voiture, vos dates,
+            l’aéroport (Agadir, Marrakech ou Essaouira) et votre heure d’arrivée.
+          </p>
+          <ul class="modal-list">
+            <li>
+              <span class="danger">Important :</span> la réservation n’est
+              confirmée qu’après notre message de retour.
+            </li>
+          </ul>
+          <div style="margin-top: 8px">
+            <div class="badge-whatsapp">
+              <span>💬</span>
+              <span>WhatsApp: +212 648129165</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <a
+            href="https://wa.me/212648129165"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-primary"
+            id="modalWhatsApp"
+          >
+            Ouvrir WhatsApp
+          </a>
+          <button class="btn btn-outline" id="modalCancel">Fermer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // CAR DATA --------------------------------------------------
+    const cars = [
+      { name: "Hyundai i20", price: 30, transmission: "Manuelle", type: "Citadine" },
+      {
+        name: "Hyundai Tucson",
+        price: 50,
+        transmission: "Automatique",
+        type: "SUV",
+      },
+      {
+        name: "Hyundai i10 automatique",
+        price: 25,
+        transmission: "Automatique",
+        type: "Citadine",
+      },
+      {
+        name: "Renault Clio 5 automatique",
+        price: 30,
+        transmission: "Automatique",
+        type: "Citadine",
+      },
+      { name: "Peugeot 208", price: 30, transmission: "Manuelle", type: "Citadine" },
+      {
+        name: "Hyundai Accent automatique",
+        price: 30,
+        transmission: "Automatique",
+        type: "Berline",
+      },
+      {
+        name: "Dacia Sandero 2026",
+        price: 25,
+        transmission: "Manuelle",
+        type: "Citadine",
+      },
+      {
+        name: "Dacia Logan manuelle",
+        price: 25,
+        transmission: "Manuelle",
+        type: "Berline",
+      },
+      {
+        name: "Dacia Logan automatique",
+        price: 25,
+        transmission: "Automatique",
+        type: "Berline",
+      },
+      {
+        name: "Dacia Duster",
+        price: 35,
+        transmission: "Manuelle",
+        type: "SUV",
+      },
+      {
+        name: "Dacia Sandero Stepway manuelle",
+        price: 30,
+        transmission: "Manuelle",
+        type: "SUV urbain",
+      },
+      {
+        name: "Dacia Sandero Stepway automatique",
+        price: 25,
+        transmission: "Automatique",
+        type: "SUV urbain",
+      },
+      {
+        name: "Dacia Duster Extreme",
+        price: 35,
+        transmission: "Manuelle",
+        type: "SUV",
+      },
+    ];
+
+    // LANGUAGE DATA ---------------------------------------------
+    const i18n = {
+      fr: {
+        "nav.sousTitle": "Location de voitures premium",
+        "nav.cars": "Nos véhicules",
+        "nav.how": "Comment ça marche",
+        "nav.contact": "Contact",
+        "nav.login": "Espace client",
+        "hero.eyebrow": "24/7 Service & livraison gratuite",
+        "hero.titleLine1": "Nous louons les",
+        "hero.titleLine2": "meilleures automobiles",
+        "hero.sub":
+          "Réservez votre voiture à Agadir, Marrakech ou Essaouira avec livraison gratuite aux aéroports et dans la ville. Tarifs clairs, service sérieux et voitures impeccables.",
+        "hero.ctaRent": "Réserver maintenant",
+        "hero.ctaDiscover": "Voir toute la flotte",
+        "hero.freeDeliveryTitle": "Livraison gratuite",
+        "hero.freeDeliverySub":
+          "Aéroport Agadir · Aéroport Marrakech · Aéroport Essaouira",
+        "hero.supportTitle": "Support 24/7",
+        "hero.supportSub": "WhatsApp & appel direct +212 648129165",
+        "hero.featured": "Voiture du jour",
+        "hero.featuredSub": "Hyundai Tucson automatique",
+        "hero.reviews": "+200 avis clients",
+        "hero.priceFrom": "À partir de",
+        "hero.airports": "Livrée à Agadir, Marrakech, Essaouira",
+        "search.pickupLabel": "Lieu de prise en charge",
+        "search.pickupPlaceholder": "Choisissez un lieu",
+        "search.pickupAgadir": "Aéroport Agadir Al Massira",
+        "search.pickupMarrakech": "Aéroport Marrakech Menara",
+        "search.pickupEssaouira": "Aéroport Essaouira Mogador",
+        "search.pickupCity": "Livraison en ville (Agadir et alentours)",
+        "search.startDateLabel": "Début",
+        "search.startDatePlaceholder": "Date de début",
+        "search.endDateLabel": "Fin",
+        "search.endDatePlaceholder": "Date de fin",
+        "search.searchBtn": "Rechercher un véhicule",
+        "lang.label": "Langues",
+        "steps.title": "Comment ça marche",
+        "steps.sub":
+          "Réservez en quelques clics et profitez de la livraison gratuite à l’aéroport ou à votre hôtel dans la région d’Agadir et Marrakech.",
+        "steps.badge":
+          "Contrat clair · Kilométrage selon offre · Assurance incluse",
+        "steps.step1Title": "Choisissez votre lieu",
+        "steps.step1Text":
+          "Sélectionnez l’aéroport d’Agadir, Marrakech, Essaouira ou une adresse dans la ville. Livraison totalement gratuite.",
+        "steps.step2Title": "Fixez vos dates",
+        "steps.step2Text":
+          "Indiquez vos dates d’arrivée et de retour. Nous confirmons la disponibilité de la voiture en quelques minutes.",
+        "steps.step3Title": "Recevez votre voiture",
+        "steps.step3Text":
+          "Nous vous livrons la voiture à l’heure convenue et restons joignables 24/7 sur WhatsApp pour toute assistance.",
+        "cars.title": "Notre flotte",
+        "cars.sub":
+          "Tous nos véhicules sont soigneusement entretenus, climatisés et adaptés aux routes marocaines. Livraison gratuite pour chaque réservation.",
+        "cars.hint":
+          "Cliquez sur « Réserver » pour envoyer une demande par WhatsApp.",
+        "contact.title": "Contact direct",
+        "contact.phoneLabel": "Téléphone & WhatsApp",
+        "contact.phoneSub":
+          "Appelez ou envoyez un message WhatsApp pour réserver.",
+        "contact.airportsLabel": "Aéroports desservis",
+        "contact.airportsMain": "Agadir · Marrakech · Essaouira",
+        "contact.airportsSub":
+          "Livraison gratuite sur simple demande, sans frais cachés.",
+        "contact.hoursLabel": "Horaires",
+        "contact.hoursMain": "7 jours sur 7",
+        "contact.hoursSub":
+          "Nous adaptons la livraison à vos horaires de vol.",
+        "contact.locationLabel": "Basé à",
+        "contact.locationMain": "Agadir, Maroc",
+        "contact.locationSub":
+          "Service possible sur tout le sud marocain selon la demande.",
+        "contact.btnWhatsApp": "Réserver par WhatsApp",
+        "contact.btnCall": "Demander un rappel",
+        "contact.note":
+          "Aucune carte de crédit obligatoire pour envoyer une demande de réservation. Réponse rapide avec confirmation de votre voiture.",
+        "testimonials.text":
+          "« Service professionnel, voiture très propre et livraison à l’aéroport d’Agadir exactement à l’heure. Je recommande vivement. »",
+        "testimonials.name": "Clients satisfaits",
+        "testimonials.count": "Plus de 200 locations par an",
+        "footer.rights": "Tous droits réservés.",
+        "footer.terms": "Conditions générales",
+        "footer.privacy": "Politique de confidentialité",
+        "footer.cookies": "Cookies",
+      },
+      en: {
+        "nav.sousTitle": "Premium car rental",
+        "nav.cars": "Our cars",
+        "nav.how": "How it works",
+        "nav.contact": "Contact",
+        "nav.login": "Client area",
+        "hero.eyebrow": "24/7 service & free delivery",
+        "hero.titleLine1": "We rent the",
+        "hero.titleLine2": "highest caliber cars",
+        "hero.sub":
+          "Book your car in Agadir, Marrakech or Essaouira with free delivery to airports and city. Clear prices, professional service and clean cars.",
+        "hero.ctaRent": "Book now",
+        "hero.ctaDiscover": "View all cars",
+        "hero.freeDeliveryTitle": "Free delivery",
+        "hero.freeDeliverySub":
+          "Agadir Airport · Marrakech Airport · Essaouira Airport",
+        "hero.supportTitle": "Support 24/7",
+        "hero.supportSub": "WhatsApp & direct call +212 648129165",
+        "hero.featured": "Car of the day",
+        "hero.featuredSub": "Hyundai Tucson automatic",
+        "hero.reviews": "+200 customer reviews",
+        "hero.priceFrom": "From",
+        "hero.airports": "Delivered to Agadir, Marrakech, Essaouira",
+        "search.pickupLabel": "Pick-up location",
+        "search.pickupPlaceholder": "Choose a location",
+        "search.pickupAgadir": "Agadir Al Massira Airport",
+        "search.pickupMarrakech": "Marrakech Menara Airport",
+        "search.pickupEssaouira": "Essaouira Mogador Airport",
+        "search.pickupCity": "City delivery (Agadir area)",
+        "search.startDateLabel": "Start date",
+        "search.startDatePlaceholder": "Start date",
+        "search.endDateLabel": "End date",
+        "search.endDatePlaceholder": "End date",
+        "search.searchBtn": "Search cars",
+        "lang.label": "Languages",
+        "steps.title": "How it works",
+        "steps.sub":
+          "Book in a few clicks and enjoy free delivery at the airport or your hotel in Agadir and Marrakech area.",
+        "steps.badge":
+          "Clear contract · Mileage depends on offer · Insurance included",
+        "steps.step1Title": "Choose your location",
+        "steps.step1Text":
+          "Select Agadir, Marrakech, Essaouira airport or a city address. Delivery is completely free.",
+        "steps.step2Title": "Set your dates",
+        "steps.step2Text":
+          "Enter your pick-up and return dates. We confirm car availability within minutes.",
+        "steps.step3Title": "Receive your car",
+        "steps.step3Text":
+          "We deliver the car at the agreed time and stay available 24/7 on WhatsApp.",
+        "cars.title": "Our fleet",
+        "cars.sub":
+          "All vehicles are well maintained, air-conditioned and perfect for Moroccan roads. Free delivery for every booking.",
+        "cars.hint":
+          "Click “Book” to send a request through WhatsApp.",
+        "contact.title": "Direct contact",
+        "contact.phoneLabel": "Phone & WhatsApp",
+        "contact.phoneSub":
+          "Call or send a WhatsApp message to make a booking.",
+        "contact.airportsLabel": "Served airports",
+        "contact.airportsMain": "Agadir · Marrakech · Essaouira",
+        "contact.airportsSub":
+          "Free delivery on request, no hidden fees.",
+        "contact.hoursLabel": "Opening hours",
+        "contact.hoursMain": "7 days a week",
+        "contact.hoursSub":
+          "We adapt delivery time to your flight schedule.",
+        "contact.locationLabel": "Based in",
+        "contact.locationMain": "Agadir, Morocco",
+        "contact.locationSub":
+          "Service available across the south of Morocco on request.",
+        "contact.btnWhatsApp": "Book on WhatsApp",
+        "contact.btnCall": "Request a call back",
+        "contact.note":
+          "No credit card needed to send a booking request. Fast reply with confirmation of your car.",
+        "testimonials.text":
+          "“Professional service, very clean car and delivery at Agadir airport right on time. Highly recommended.”",
+        "testimonials.name": "Happy customers",
+        "testimonials.count": "Over 200 rentals per year",
+        "footer.rights": "All rights reserved.",
+        "footer.terms": "Terms & conditions",
+        "footer.privacy": "Privacy policy",
+        "footer.cookies": "Cookies",
+      },
+      es: {
+        "nav.sousTitle": "Alquiler de coches premium",
+        "nav.cars": "Nuestros coches",
+        "nav.how": "Cómo funciona",
+        "nav.contact": "Contacto",
+        "nav.login": "Área cliente",
+        "hero.eyebrow": "Servicio 24/7 y entrega gratuita",
+        "hero.titleLine1": "Alquilamos los",
+        "hero.titleLine2": "mejores coches",
+        "hero.sub":
+          "Reserve su coche en Agadir, Marrakech o Essaouira con entrega gratuita en aeropuerto y ciudad. Precios claros y servicio profesional.",
+        "hero.ctaRent": "Reservar ahora",
+        "hero.ctaDiscover": "Ver toda la flota",
+        "hero.freeDeliveryTitle": "Entrega gratuita",
+        "hero.freeDeliverySub":
+          "Aeropuerto de Agadir · Marrakech · Essaouira",
+        "hero.supportTitle": "Soporte 24/7",
+        "hero.supportSub": "WhatsApp y llamada directa +212 648129165",
+        "hero.featured": "Coche del día",
+        "hero.featuredSub": "Hyundai Tucson automático",
+        "hero.reviews": "+200 opiniones",
+        "hero.priceFrom": "Desde",
+        "hero.airports": "Entrega en Agadir, Marrakech, Essaouira",
+        "search.pickupLabel": "Lugar de recogida",
+        "search.pickupPlaceholder": "Elija un lugar",
+        "search.pickupAgadir": "Aeropuerto Agadir Al Massira",
+        "search.pickupMarrakech": "Aeropuerto Marrakech Menara",
+        "search.pickupEssaouira": "Aeropuerto Essaouira Mogador",
+        "search.pickupCity": "Entrega en ciudad (zona de Agadir)",
+        "search.startDateLabel": "Fecha inicio",
+        "search.startDatePlaceholder": "Fecha inicio",
+        "search.endDateLabel": "Fecha fin",
+        "search.endDatePlaceholder": "Fecha fin",
+        "search.searchBtn": "Buscar coches",
+        "lang.label": "Idiomas",
+        "steps.title": "Cómo funciona",
+        "steps.sub":
+          "Reserve en pocos clics y disfrute de entrega gratuita en el aeropuerto o en su hotel en la zona de Agadir y Marrakech.",
+        "steps.badge":
+          "Contrato claro · Kilometraje según oferta · Seguro incluido",
+        "steps.step1Title": "Elija su lugar",
+        "steps.step1Text":
+          "Seleccione aeropuerto de Agadir, Marrakech, Essaouira o una dirección en la ciudad. Entrega totalmente gratuita.",
+        "steps.step2Title": "Seleccione fechas",
+        "steps.step2Text":
+          "Indique fechas de recogida y devolución. Confirmamos disponibilidad en pocos minutos.",
+        "steps.step3Title": "Reciba su coche",
+        "steps.step3Text":
+          "Entregamos el coche a la hora acordada y estamos disponibles 24/7 por WhatsApp.",
+        "cars.title": "Nuestra flota",
+        "cars.sub":
+          "Todos los vehículos están bien mantenidos, con aire acondicionado y perfectos para las carreteras de Marruecos. Entrega gratuita en cada reserva.",
+        "cars.hint":
+          "Haga clic en «Reservar» para enviar una solicitud por WhatsApp.",
+        "contact.title": "Contacto directo",
+        "contact.phoneLabel": "Teléfono y WhatsApp",
+        "contact.phoneSub":
+          "Llame o envíe un mensaje de WhatsApp para reservar.",
+        "contact.airportsLabel": "Aeropuertos servidos",
+        "contact.airportsMain": "Agadir · Marrakech · Essaouira",
+        "contact.airportsSub":
+          "Entrega gratuita bajo petición, sin cargos ocultos.",
+        "contact.hoursLabel": "Horario",
+        "contact.hoursMain": "7 días a la semana",
+        "contact.hoursSub":
+          "Adaptamos la entrega a su horario de vuelo.",
+        "contact.locationLabel": "Con base en",
+        "contact.locationMain": "Agadir, Marruecos",
+        "contact.locationSub":
+          "Servicio posible en todo el sur de Marruecos bajo petición.",
+        "contact.btnWhatsApp": "Reservar por WhatsApp",
+        "contact.btnCall": "Solicitar llamada",
+        "contact.note":
+          "No se necesita tarjeta de crédito para enviar una solicitud. Respuesta rápida con confirmación.",
+        "testimonials.text":
+          "«Servicio profesional, coche muy limpio y entrega en el aeropuerto de Agadir justo a tiempo. Muy recomendable.»",
+        "testimonials.name": "Clientes satisfechos",
+        "testimonials.count": "Más de 200 alquileres al año",
+        "footer.rights": "Todos los derechos reservados.",
+        "footer.terms": "Términos y condiciones",
+        "footer.privacy": "Política de privacidad",
+        "footer.cookies": "Cookies",
+      },
+      de: {
+        "nav.sousTitle": "Premium-Autovermietung",
+        "nav.cars": "Unsere Autos",
+        "nav.how": "Ablauf",
+        "nav.contact": "Kontakt",
+        "nav.login": "Kundenbereich",
+        "hero.eyebrow": "24/7 Service & kostenlose Lieferung",
+        "hero.titleLine1": "Wir vermieten",
+        "hero.titleLine2": "Fahrzeuge höchster Klasse",
+        "hero.sub":
+          "Buchen Sie Ihr Auto in Agadir, Marrakesch oder Essaouira mit kostenloser Lieferung zum Flughafen oder in die Stadt. Klare Preise und professioneller Service.",
+        "hero.ctaRent": "Jetzt buchen",
+        "hero.ctaDiscover": "Alle Fahrzeuge anzeigen",
+        "hero.freeDeliveryTitle": "Kostenlose Lieferung",
+        "hero.freeDeliverySub":
+          "Flughafen Agadir · Marrakesch · Essaouira",
+        "hero.supportTitle": "Support 24/7",
+        "hero.supportSub": "WhatsApp & Anruf +212 648129165",
+        "hero.featured": "Auto des Tages",
+        "hero.featuredSub": "Hyundai Tucson Automatik",
+        "hero.reviews": "+200 Bewertungen",
+        "hero.priceFrom": "Ab",
+        "hero.airports": "Lieferung nach Agadir, Marrakesch, Essaouira",
+        "search.pickupLabel": "Abholort",
+        "search.pickupPlaceholder": "Ort wählen",
+        "search.pickupAgadir": "Flughafen Agadir Al Massira",
+        "search.pickupMarrakech": "Flughafen Marrakesch Menara",
+        "search.pickupEssaouira": "Flughafen Essaouira Mogador",
+        "search.pickupCity": "Stadtzustellung (Region Agadir)",
+        "search.startDateLabel": "Startdatum",
+        "search.startDatePlaceholder": "Startdatum",
+        "search.endDateLabel": "Enddatum",
+        "search.endDatePlaceholder": "Enddatum",
+        "search.searchBtn": "Fahrzeuge suchen",
+        "lang.label": "Sprachen",
+        "steps.title": "Ablauf",
+        "steps.sub":
+          "Buchen Sie in wenigen Klicks und genießen Sie kostenlose Lieferung zum Flughafen oder Hotel in Agadir und Marrakesch.",
+        "steps.badge":
+          "Klarer Vertrag · Kilometer laut Angebot · Versicherung inkl.",
+        "steps.step1Title": "Ort wählen",
+        "steps.step1Text":
+          "Wählen Sie den Flughafen Agadir, Marrakesch, Essaouira oder eine Stadtadresse. Lieferung ist kostenlos.",
+        "steps.step2Title": "Daten festlegen",
+        "steps.step2Text":
+          "Geben Sie Abhol- und Rückgabedatum ein. Wir bestätigen die Verfügbarkeit in wenigen Minuten.",
+        "steps.step3Title": "Auto erhalten",
+        "steps.step3Text":
+          "Wir liefern das Auto zur vereinbarten Zeit und sind 24/7 per WhatsApp erreichbar.",
+        "cars.title": "Unsere Flotte",
+        "cars.sub":
+          "Alle Fahrzeuge sind gepflegt, klimatisiert und ideal für marokkanische Straßen. Kostenlose Lieferung bei jeder Buchung.",
+        "cars.hint":
+          "Klicken Sie auf „Buchen“, um eine WhatsApp-Anfrage zu senden.",
+        "contact.title": "Direkter Kontakt",
+        "contact.phoneLabel": "Telefon & WhatsApp",
+        "contact.phoneSub":
+          "Rufen Sie an oder senden Sie eine WhatsApp-Nachricht zur Buchung.",
+        "contact.airportsLabel": "Bediente Flughäfen",
+        "contact.airportsMain": "Agadir · Marrakesch · Essaouira",
+        "contact.airportsSub":
+          "Kostenlose Lieferung auf Anfrage, keine versteckten Gebühren.",
+        "contact.hoursLabel": "Öffnungszeiten",
+        "contact.hoursMain": "7 Tage die Woche",
+        "contact.hoursSub":
+          "Wir passen die Lieferung an Ihre Flugzeiten an.",
+        "contact.locationLabel": "Standort",
+        "contact.locationMain": "Agadir, Marokko",
+        "contact.locationSub":
+          "Service im Süden Marokkos auf Anfrage möglich.",
+        "contact.btnWhatsApp": "Über WhatsApp buchen",
+        "contact.btnCall": "Rückruf anfordern",
+        "contact.note":
+          "Keine Kreditkarte nötig, um eine Buchungsanfrage zu senden. Schnelle Antwort mit Bestätigung.",
+        "testimonials.text":
+          "„Professioneller Service, sehr sauberes Auto und pünktliche Lieferung am Flughafen Agadir. Sehr zu empfehlen.“",
+        "testimonials.name": "Zufriedene Kunden",
+        "testimonials.count": "Über 200 Vermietungen pro Jahr",
+        "footer.rights": "Alle Rechte vorbehalten.",
+        "footer.terms": "AGB",
+        "footer.privacy": "Datenschutz",
+        "footer.cookies": "Cookies",
+      },
+      ar: {
+        "nav.sousTitle": "تأجير سيارات فاخرة",
+        "nav.cars": "سياراتنا",
+        "nav.how": "كيف يعمل",
+        "nav.contact": "اتصال",
+        "nav.login": "منطقة الزبون",
+        "hero.eyebrow": "خدمة 24/7 وتوصيل مجاني",
+        "hero.titleLine1": "نؤجر لكم",
+        "hero.titleLine2": "أفضل السيارات",
+        "hero.sub":
+          "احجز سيارتك في أكادير أو مراكش أو الصويرة مع توصيل مجاني إلى المطار أو داخل المدينة. أسعار واضحة وخدمة احترافية.",
+        "hero.ctaRent": "احجز الآن",
+        "hero.ctaDiscover": "عرض جميع السيارات",
+        "hero.freeDeliveryTitle": "توصيل مجاني",
+        "hero.freeDeliverySub":
+          "مطار أكادير · مراكش · الصويرة",
+        "hero.supportTitle": "دعم 24/7",
+        "hero.supportSub": "واتساب واتصال مباشر +212 648129165",
+        "hero.featured": "سيارة اليوم",
+        "hero.featuredSub": "هيونداي توسان أوتوماتيك",
+        "hero.reviews": "+200 تقييم",
+        "hero.priceFrom": "ابتداءً من",
+        "hero.airports": "توصيل إلى أكادير ومراكش والصويرة",
+        "search.pickupLabel": "مكان الاستلام",
+        "search.pickupPlaceholder": "اختر المكان",
+        "search.pickupAgadir": "مطار أكادير المسيرة",
+        "search.pickupMarrakech": "مطار مراكش المنارة",
+        "search.pickupEssaouira": "مطار الصويرة موكادور",
+        "search.pickupCity": "توصيل داخل المدينة (منطقة أكادير)",
+        "search.startDateLabel": "تاريخ البداية",
+        "search.startDatePlaceholder": "تاريخ البداية",
+        "search.endDateLabel": "تاريخ النهاية",
+        "search.endDatePlaceholder": "تاريخ النهاية",
+        "search.searchBtn": "ابحث عن سيارة",
+        "lang.label": "اللغات",
+        "steps.title": "كيف يعمل",
+        "steps.sub":
+          "احجز في بضع خطوات واستفد من التوصيل المجاني إلى المطار أو الفندق في منطقة أكادير ومراكش.",
+        "steps.badge":
+          "عقد واضح · كيلومترات حسب العرض · تأمين مشمول",
+        "steps.step1Title": "اختر مكانك",
+        "steps.step1Text":
+          "اختر مطار أكادير أو مراكش أو الصويرة أو عنوانًا داخل المدينة. التوصيل مجاني بالكامل.",
+        "steps.step2Title": "حدد التواريخ",
+        "steps.step2Text":
+          "أدخل تاريخ الاستلام والإرجاع. نؤكد توفر السيارة خلال دقائق.",
+        "steps.step3Title": "استلم سيارتك",
+        "steps.step3Text":
+          "نقوم بتسليم السيارة في الوقت المتفق عليه ونبقى متاحين 24/7 على واتساب.",
+        "cars.title": "أسطول السيارات",
+        "cars.sub":
+          "جميع سياراتنا نظيفة ومكيفة ومناسبة للطرق المغربية. توصيل مجاني مع كل حجز.",
+        "cars.hint":
+          "اضغط على «احجز» لإرسال طلب عبر واتساب.",
+        "contact.title": "اتصال مباشر",
+        "contact.phoneLabel": "هاتف وواتساب",
+        "contact.phoneSub":
+          "اتصل أو أرسل رسالة واتساب لإتمام الحجز.",
+        "contact.airportsLabel": "المطارات المتاحة",
+        "contact.airportsMain": "أكادير · مراكش · الصويرة",
+        "contact.airportsSub":
+          "توصيل مجاني عند الطلب دون رسوم خفية.",
+        "contact.hoursLabel": "ساعات العمل",
+        "contact.hoursMain": "7 أيام في الأسبوع",
+        "contact.hoursSub":
+          "نضبط وقت التوصيل حسب مواعيد رحلتك.",
+        "contact.locationLabel": "مقرنا",
+        "contact.locationMain": "أكادير، المغرب",
+        "contact.locationSub":
+          "خدمة ممكنة في جنوب المغرب حسب الطلب.",
+        "contact.btnWhatsApp": "احجز عبر واتساب",
+        "contact.btnCall": "طلب اتصال",
+        "contact.note":
+          "لا تحتاج بطاقة بنكية لإرسال طلب الحجز. نجيب بسرعة مع تأكيد السيارة.",
+        "testimonials.text":
+          "«خدمة احترافية، سيارة نظيفة جدًا وتوصيل إلى مطار أكادير في الوقت المحدد. أنصح الجميع.»",
+        "testimonials.name": "زبناء راضون",
+        "testimonials.count": "أكثر من 200 عملية كراء في السنة",
+        "footer.rights": "كل الحقوق محفوظة.",
+        "footer.terms": "الشروط والأحكام",
+        "footer.privacy": "سياسة الخصوصية",
+        "footer.cookies": "الكوكيز",
+      },
+    };
+
+    // RENDER CARS ------------------------------------------------------
+    const carsGrid = document.getElementById("carsGrid");
+
+    function renderCars() {
+      carsGrid.innerHTML = "";
+      cars.forEach((car, index) => {
+        const card = document.createElement("article");
+        card.className = "car-card";
+        card.innerHTML = `
+          <div class="car-tag">Top ${index < 4 ? "Pick" : "Deal"}</div>
+          <button class="car-favorite" type="button" aria-label="Favori">❤</button>
+          <div class="car-image"></div>
+          <div class="car-main">
+            <div>
+              <div class="car-name">${car.name}</div>
+              <div class="car-transmission">${car.transmission}</div>
+            </div>
+            <div class="car-price">
+              <div data-i18n="hero.priceFrom">À partir de</div>
+              <strong>${car.price}€</strong>
+              <small>/ jour</small>
+            </div>
+          </div>
+          <div class="car-meta">
+            <div class="car-badges">
+              <span class="badge">Climatisée</span>
+              <span class="badge airport">Aéroport Agadir · Marrakech · Essaouira</span>
+              <span class="badge free">Livraison gratuite</span>
+            </div>
+          </div>
+          <div class="car-card-footer">
+            <button class="btn-sm" type="button">Détails</button>
+            <button class="btn-sm primary" type="button" data-book-index="${index}">
+              Réserver
+            </button>
+          </div>
+        `;
+        carsGrid.appendChild(card);
+      });
+
+      // Favorite toggle
+      document.querySelectorAll(".car-favorite").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btn.classList.toggle("active");
+        });
+      });
+
+      // Book buttons
+      document.querySelectorAll("[data-book-index]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.getAttribute("data-book-index"), 10);
+          openBookingModal(cars[idx]);
+        });
+      });
+    }
+
+    renderCars();
+
+    // BOOKING MODAL ----------------------------------------------------
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalClose = document.getElementById("modalClose");
+    const modalCancel = document.getElementById("modalCancel");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalText = document.getElementById("modalText");
+    const modalWhatsApp = document.getElementById("modalWhatsApp");
+
+        function openBookingModal(car) {
+          const lang = currentLang;
+          const baseText = {
+            fr: `Réserver ${car.name}`,
+            en: `Book ${car.name}`,
+            es: `Reservar ${car.name}`,
+            de: `${car.name} buchen`,
+            ar: `احجز ${car.name}`,
+          };
+          modalTitle.textContent = baseText[lang] || baseText.fr;
+          modalBackdrop.style.display = "flex";
+        }
+    
+        // LANGUAGE MANAGEMENT -------------------------------------------------
+        let currentLang = localStorage.getItem("lang") || "fr";
+    
+        function updateTranslations(lang) {
+          currentLang = lang;
+          localStorage.setItem("lang", lang);
+          document.querySelectorAll("[data-i18n]").forEach((el) => {
+            const key = el.getAttribute("data-i18n");
+            el.textContent = i18n[lang]?.[key] || el.textContent;
+          });
+        }
+    
+        // Language buttons
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          if (btn.getAttribute("data-lang") === currentLang) {
+            btn.classList.add("active");
+          }
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".lang-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            updateTranslations(btn.getAttribute("data-lang"));
+          });
+        });
+    
+        updateTranslations(currentLang);
+    
+        // Modal controls
+        modalClose.addEventListener("click", () => {
+          modalBackdrop.style.display = "none";
+        });
+    
+        modalCancel.addEventListener("click", () => {
+          modalBackdrop.style.display = "none";
+        });
+    
+        modalBackdrop.addEventListener("click", (e) => {
+          if (e.target === modalBackdrop) {
+            modalBackdrop.style.display = "none";
+          }
+        });
+    
+        // Footer year
+        document.getElementById("year").textContent = new Date().getFullYear();
+      </script>
+    </body>
+    </html>
